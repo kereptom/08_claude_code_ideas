@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #1a1714;
+  --bg-card: #231f1b;
+  --bg-card-hover: #2c2722;
+  --border: #3a322b;
+  --border-hover: #c8a97e;
+  --text: #e8ddd0;
+  --text-muted: #9a8b7a;
+  --text-heading: #f5f0eb;
+  --accent: #c8a97e;
+  --accent-dim: rgba(200, 169, 126, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+/* Staggered tile entry */
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tile-enter {
+  animation: tileIn 0.4s ease-out both;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
